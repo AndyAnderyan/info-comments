@@ -1,0 +1,126 @@
+<article
+  class="message-card"
+  [class.message-card--right]="isMine"
+  [class.pinned]="message.isPinned"
+  [class.is-hidden]="message.isHidden"
+  [class.unread]="!message.isRead && !isMine"
+  [class.menu-open]="isMenuOpen">
+  <header>
+    @if (!message.isHidden || isMine || (canAdminComments$ | async)) {
+      <span class="author">{{ message.author.name }}</span>
+    }
+
+    @if (isMine || (canAdminComments$ | async)) {
+      <div class="menu-container">
+        <button
+          class="chat-icon-button"
+          type="button"
+          aria-label="Опції"
+          (click)="toggleMenu($event)">
+          <i
+            style="color: var(--theme-text)"
+            class="pi pi-ellipsis-v icon-more"></i>
+        </button>
+
+        @if (isMenuOpen) {
+          <div class="dropdown-menu">
+            @if (
+              (canAdminEdit$ | async) ||
+              (message.isHidden && (canAdminEditHidden$ | async)) ||
+              (isMine && !message.isHidden && (canEdit$ | async)) ||
+              (isMine && !message.isHidden && (canEditHidden$ | async))
+            ) {
+              <button (click)="onAction('edit')">Редагувати</button>
+            }
+            @if (isMine || (canAdminComments$ | async)) {
+              <button (click)="onAction('pin')">
+                {{ message.isPinned ? 'Відкріпити' : 'Закріпити' }}
+              </button>
+            }
+            <div class="divider"></div>
+            @if ((canAdminHide$ | async) || (isMine && (canHide$ | async))) {
+              <button
+                class="danger"
+                (click)="onAction('hide')">
+                {{ message.isHidden ? 'Показати' : 'Приховати' }}
+              </button>
+            }
+            @if (canAdminDelete$ | async) {
+              <button
+                class="danger"
+                (click)="onAction('delete')">
+                Видалити
+              </button>
+            }
+          </div>
+          <div
+            class="menu-overlay"
+            (click)="closeMenu()"></div>
+        }
+      </div>
+    }
+  </header>
+
+  @if (message.parent) {
+    @if (
+      (!message.isHidden || isMine || (canAdminComments$ | async)) &&
+      (!message.parent!.isHidden ||
+        message.parent!.authorId === currentUserId ||
+        message.parent!.authorId === currentFullName ||
+        (canAdminComments$ | async))
+    ) {
+      <div
+        class="message-reply"
+        (click)="onQuoteClick()"
+        title="Перейти до повідомлення">
+        <div class="reply-line"></div>
+        <div class="reply-content">
+          <div class="reply-author">{{ message.parent!.author.name }}</div>
+          <div class="reply-text">
+            @if (message.parent!.isHidden) {
+              @if (
+                message.parent!.authorId === currentUserId ||
+                message.parent!.authorId === currentFullName ||
+                (canAdminComments$ | async)
+              ) {
+                {{ message.parent!.text }}
+              } @else {
+                <span class="hidden-placeholder">Повідомлення не знайдено</span>
+              }
+            } @else {
+              {{ message.parent!.text }}
+            }
+          </div>
+        </div>
+      </div>
+    }
+  }
+
+  <p class="message-text">
+    @if (message.isHidden && !isMine && !(canAdminComments$ | async)) {
+      <span class="hidden-placeholder">Повідомлення не знайдено</span>
+    } @else {
+      <span [innerHTML]="message.text | mentionHighlight"></span>
+    }
+  </p>
+
+  <footer>
+    @if (!message.isHidden || isMine || (canAdminComments$ | async)) {
+      <button
+        class="link-button"
+        type="button"
+        (click)="onAction('reply')">
+        Відповісти
+      </button>
+    } @else {
+      <span></span>
+    }
+
+    <div class="footer-right">
+      <span class="message-time">{{ message.createdAt | date: 'HH:mm' }}</span>
+      @if (message.isPinned) {
+        <span class="status-icon">📌</span>
+      }
+    </div>
+  </footer>
+</article>

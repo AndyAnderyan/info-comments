@@ -1,0 +1,28 @@
+<div class="sidebar-container">
+  @if (isCreating) {
+    <app-topic-form
+      (create)="createTopicSubmit.emit($event)"
+      (back)="createTopicCancel.emit()">
+    </app-topic-form>
+  } @else {
+    <div class="results-wrapper">
+      <app-search-results
+        [results]="searchResults"
+        [selectedId]="selectedTopicId"
+        [placeholder]="'Шукати серед коментарів...'"
+        (search)="search.emit($event)"
+        (clearSearch)="clearSearch.emit()"
+        (resultSelect)="selectResult.emit($event)">
+      </app-search-results>
+    </div>
+
+    <div class="sidebar-footer">
+      @if (canCreateTopic$ | async) {
+        <button class="btn-create" (click)="createTopicStart.emit()">
+          <span class="pi pi-plus" style="color: var(--theme-surface)"></span>
+          Створити тему
+        </button>
+      }
+    </div>
+  }
+</div>

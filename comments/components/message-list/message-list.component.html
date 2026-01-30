@@ -1,0 +1,38 @@
+<div class="messages-container" #scrollContainer>
+
+  @for (msg of messages; track msg.id; let i = $index) {
+    @if (shouldShowDateHeader(i)) {
+      <div class="timeline-label">
+        {{ msg.createdAt | date:'d MMMM y' }}
+      </div>
+    }
+
+    <div class="message-wrapper"
+         #messageItem
+         appMarkAsRead
+         [isRead]="msg.isRead || false"
+         [isMine]="msg.authorId === currentUserId || msg.authorId === currentUserFullName"
+         [topicId]="msg.rootCommentId"
+         [messageId]="msg.id"
+         (visible)="read.emit($event)">
+      <app-message-item
+        [message]="msg"
+        [isMine]="msg.authorId === currentUserId || msg.authorId === currentUserFullName"
+        [currentUserId]="currentUserId"
+        [currentFullName]="currentUserFullName"
+        (pin)="pin.emit($event)"
+        (hide)="hide.emit($event)"
+        (delete)="delete.emit($event)"
+        (edit)="edit.emit($event)"
+        (reply)="reply.emit($event)"
+        (quoteClick)="quoteClick.emit($event)">
+      </app-message-item>
+    </div>
+  }
+
+  @if (messages.length === 0) {
+    <div class="empty-state">
+      <p>Немає коментарів. Додайте свій, щоб розпочати обговорення</p>
+    </div>
+  }
+</div>

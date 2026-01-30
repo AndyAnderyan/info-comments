@@ -1,0 +1,120 @@
+<div class="chat-input-container">
+  @if (replyTo || editingMessage) {
+    <div class="context-bar">
+      <div class="context-icon">
+        @if (replyTo) {
+          <span class="icon-reply">↩</span>
+        }
+        @if (editingMessage) {
+          <span class="icon-edit">✎</span>
+        }
+      </div>
+      <div class="context-info">
+        <div class="context-title">
+          @if (replyTo) {
+            Відповідь для {{ replyTo.author.name }}
+          }
+          @if (editingMessage) {
+            Редагування
+          }
+        </div>
+        <div class="context-text">
+          {{ replyTo?.text || editingMessage?.text }}
+        </div>
+      </div>
+      <button
+        class="close-context-btn"
+        type="button"
+        (click)="onCancelContext()">
+        ✕
+      </button>
+    </div>
+  }
+</div>
+
+@if (canCreateComment$ | async) {
+  <form
+    class="chat-input-row"
+    (submit)="$event.preventDefault()">
+    <label class="chat-input">
+      <input
+        #messageInput
+        type="text"
+        name="messageText"
+        placeholder="Напишіть коментар"
+        autocomplete="off"
+        maxlength="2000"
+        [(ngModel)]="text"
+        (input)="onInputChange($event)"
+        (keydown.enter)="onSend()"
+      />
+    </label>
+
+    <div class="chat-submit">
+      <button
+        class="btn btn-primary"
+        type="button"
+        aria-label="Надіслати"
+        [disabled]="!text.trim()"
+        (click)="onSend()">
+        <span class="icon icon-send"></span>
+      </button>
+
+      <button
+        class="btn btn-primary btn-primary--split"
+        type="button"
+        aria-label="Отримувачі сповіщень"
+        [class.active]="showRecipientsMenu"
+        (click)="toggleRecipientsMenu($event)">
+        <span class="icon icon-arrow-down"></span>
+        @if (selectedRecipientsIds.length > 0) {
+          <span class="badge">{{ selectedRecipientsIds.length }}</span>
+        }
+      </button>
+
+      @if (showRecipientsMenu) {
+        <div
+          class="recipients-dropdown"
+          (click)="$event.stopPropagation()">
+          <div class="user-list-box">
+            <div class="user-list-scroll-area">
+              @for (user of filteredUsers(); track user.id) {
+                <div
+                  class="user-list-item"
+                  [class.selected]="isSelected(user.id)"
+                  (mousedown)="$event.preventDefault()"
+                  (click)="selectUserFromList(user)">
+                  <label>
+                    <input
+                      type="checkbox"
+                      [checked]="isSelected(user.id)"
+                      readonly />
+                    <span class="user-list-name">{{ user.name }}</span>
+                  </label>
+                </div>
+              }
+              @if (filteredUsers().length === 0) {
+                <div class="empty-state">Нікого не знайдено</div>
+              }
+            </div>
+
+            <div class="user-list-search-wrap">
+              <input
+                type="text"
+                class="user-list-searchbox"
+                [ngModel]="searchTerm()"
+                (ngModelChange)="onSearchTermChange($event)"
+                name="userSearch"
+                placeholder="Пошук"
+                autocomplete="off" />
+              <i class="pi pi-search user-list-search-icon"></i>
+            </div>
+          </div>
+        </div>
+        <div
+          class="menu-overlay"
+          (click)="closeMenu()"></div>
+      }
+    </div>
+  </form>
+}

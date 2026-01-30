@@ -1,0 +1,77 @@
+<div class="chat-modal">
+  <div class="chat-header">
+    <div class="chat-title">
+      Обговорення обʼєкту: {{title}} ({{objectTypeLabel}})
+    </div>
+    <button class="chat-icon-button" type="button" aria-label="Закрити" (click)="closeChat()">
+      <svg-icon src="assets/icons/close-x.svg"></svg-icon>
+    </button>
+  </div>
+
+  <div class="chat-columns">
+    <app-topic-list
+      [searchResults]="filteredResults()"
+      [selectedTopicId]="(selectedTopicId$ | async)"
+      (selectResult)="onSelectResult($event)"
+      (search)="onSearch($event)"
+      (clearSearch)="onClearSearch()"
+      (createTopicStart)="onCreateTopicStart()"
+      (createTopicCancel)="onCreateTopicCancel()"
+      (createTopicSubmit)="onCreateTopicSubmit($event)">
+    </app-topic-list>
+
+    <section class="chat-content-area">
+      @if (selectedTopicId$ | async; as topicId) {
+
+        @if (topicId !== 'new') {
+          @if (pinnedMessage$ | async; as pinnedMsg) {
+            <div class="pinned-header" (click)="scrollToMessage(pinnedMsg.id)">
+              <div class="pinned-bar"></div>
+              <div class="pinned-content">
+                <div class="pinned-title">Закріплене повідомлення</div>
+                <div class="pinned-text">{{ getPinnedText(pinnedMsg) }}</div>
+              </div>
+              <button
+                class="pinned-close"
+                title="Відкріпити"
+                (click)="$event.stopPropagation(); onUnpin(pinnedMsg)">
+                ✕
+              </button>
+            </div>
+          }
+
+          <app-message-list
+            [messages]="(messages$ | async) || []"
+            [currentUserId]="currentUserId"
+            [currentUserFullName]="currentUserFullName"
+            (pin)="onPin($event)"
+            (hide)="onHide($event)"
+            (delete)="onDelete($event)"
+            (edit)="onEdit($event)"
+            (reply)="onReply($event)"
+            (quoteClick)="onPinnedMessageClick($event)"
+            (read)="onMessageRead($event)">
+          </app-message-list>
+
+          <div class="chat-footer">
+            <app-chat-input
+              [replyTo]="replyToMessage()"
+              [editingMessage]="editingMessage()"
+              (cancelContext)="cancelInputContext()"
+              (send)="onSendMessage($event, topicId)">
+            </app-chat-input>
+          </div>
+        } @else {
+          <div class="empty-selection-state">
+            <p>Заповніть форму зліва для створення нової теми</p>
+          </div>
+        }
+
+      } @else {
+        <div class="empty-selection-state">
+          <p>Оберіть тему зліва або створіть нову</p>
+        </div>
+      }
+    </section>
+  </div>
+</div>

@@ -1,0 +1,339 @@
+:host {
+  display: block;
+  /* Щоб повідомлення не розтягувалося на всю ширину у флекс-контейнері батька */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.message-card {
+  background: var(--theme-surface);
+  border: 1px solid #f2f3f6;
+  border-radius: 8px;
+  padding: 8px;
+  max-width: 85%; /* Трохи збільшив ширину для зручності */
+  min-width: 200px;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative; /* Для позиціонування меню */
+  z-index: 1;
+}
+
+.message-card.menu-open {
+  z-index: 1000 !important;
+}
+
+.message-card--right {
+  align-self: flex-end;
+  background-color: var(--theme-surface--active); /* Легкий колір для своїх повідомлень */
+  border-color: #b2dfff;
+}
+
+/* Стилі для прихованого повідомлення */
+.message-card.is-hidden {
+  background-color: rgba(255, 255, 255, 0.3);
+  border: 1px dashed rgba(204, 204, 204, 0.3);
+  box-shadow: none;
+}
+
+/* Якщо це моє повідомлення (справа), теж робимо прозорішим */
+.message-card.is-hidden.message-card--right {
+  background-color: rgba(238, 249, 255, 0.3);
+  border-color: rgba(178, 223, 255, 0.3);
+}
+
+/* Стиль тексту-заглушки */
+.hidden-placeholder {
+  font-style: italic;
+  color: var(--theme-text-secondary);
+}
+
+.message-card.pinned {
+  border-left: 3px solid var(--theme-border);
+}
+
+.message-card header,
+.message-card footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.message-card.is-hidden .message-text,
+.message-card.is-hidden .message-reply,
+.message-card.is-hidden .author,
+.message-card.is-hidden footer {
+  opacity: 0.5;
+}
+
+.message-card.is-hidden .menu-container {
+  opacity: 1;
+}
+
+.author {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+.message-text {
+  font-size: 12px;
+  color: var(--theme-text);
+  line-height: 1.35;
+  margin: 0;
+  white-space: pre-wrap; /* Щоб зберігати переноси рядків */
+}
+
+.message-text {
+  /* Зберігає пробіли та переноси рядків, як у текстовому редакторі */
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.message-reply {
+  background: var(--theme-bg-selected);
+  border-radius: 4px 4px 5px 5px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+.reply-line {
+  width: 2px;
+  background: var(--theme-bg-accent);
+  border-radius: 4px;
+}
+
+.reply-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.reply-author {
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+.reply-text {
+  color: var(--theme-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.link-button {
+  border: none;
+  background: none;
+  color: var(--theme-text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+.link-button:hover {
+  text-decoration: underline;
+  color: var(--theme-bg-accent);
+}
+
+.message-time {
+  font-size: 11px;
+  color: var(--theme-text-secondary);
+}
+
+/* Кнопки та іконки */
+.chat-icon-button {
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.chat-icon-button:hover {
+  background-color: rgba(0,0,0,0.05);
+}
+
+.icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* SVG іконка More (Три крапки) */
+.icon-more {
+  font-size: 12px
+}
+
+/* === Випадаюче меню === */
+.menu-container {
+  position: relative;
+  margin-left: auto;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-30%);
+  bottom: auto;
+  right: 1rem;
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-bg-disabled);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 6px;
+  min-width: 140px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+}
+
+.dropdown-menu button {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--theme-text);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.dropdown-menu button:hover {
+  background: var(--theme-bg-selected);
+}
+
+.dropdown-menu button.danger {
+  color: #d32f2f;
+}
+
+.divider {
+  height: 1px;
+  background: var(--theme-bg-disabled);
+  margin: 4px 0;
+}
+
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99;
+  cursor: default;
+}
+
+/* Стилі для блоку відповіді */
+.message-reply {
+  background: var(--theme-bg-selected); /* Світло-блакитний фон */
+  border-radius: 4px;
+  display: flex;
+  gap: 8px;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  cursor: pointer; /* Можна додати клік для скролу до батька */
+  font-size: 11px;
+  border-left: 2px solid var(--theme-border); /* Синя лінія зліва */
+}
+
+/* Якщо повідомлення своє (справа), можна змінити колір фону відповіді */
+.message-card--right .message-reply {
+  background: var(--theme-surface--active);
+  border-left-color: #0056b3;
+}
+
+/* Стилі для прихованої цитати */
+.message-reply.hidden-reply {
+  opacity: 0.6;
+  border-left-style: dashed; /* Пунктирна лінія зліва */
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+/* Якщо це моє повідомлення і цитата прихована */
+.message-card--right .message-reply.hidden-reply {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.reply-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.reply-author {
+  font-weight: 700;
+  color: var(--theme-bg-accent); /* Колір автора як у Telegram */
+}
+
+.reply-text {
+  color: var(--theme-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.footer-right {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+/* Стиль для непрочитаного повідомлення */
+.message-card.unread {
+  background-color: var(--theme-surface--active); /* Легкий блакитний фон */
+}
+
+/* Плавний перехід, щоб зникало гарно */
+.message-card {
+  transition: background-color 2s ease-in;
+}
+
+.timeline-label {
+  align-self: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--theme-text-secondary);
+
+  /* Додаємо трохи більше відступу зверху, щоб відділити від попередньої групи */
+  margin-top: 16px;
+  margin-bottom: 8px;
+
+  background-color: rgba(0, 0, 0, 0.05);
+  padding: 4px 12px;
+  border-radius: 12px;
+
+  /* Щоб дата не прилипала до верху при першому повідомленні */
+  position: sticky;
+  /* top: 0; <--- Можна додати sticky, якщо хочете, щоб дата "липла" при скролі */
+  /* z-index: 1; */
+}
+
+
+.mention-highlight {
+  color: #008cff;
+  font-weight: 600;
+  background-color: rgba(0, 140, 255, 0.1);
+  padding: 0 2px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.mention-highlight:hover {
+  text-decoration: underline;
+}
+

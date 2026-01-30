@@ -1,0 +1,152 @@
+/* Topic form container */
+.topic-form-container {
+  background: var(--theme-bg-selected);
+  /* border-right: 1px solid #e8e8e8;  <-- Прибрали, бо бордер вже є у батьківського контейнера */
+  width: 100%;  /* Було 304px */
+  height: 100%; /* Було 587px */
+  display: flex;
+  flex-direction: column;
+  /* Використовуємо системні шрифти або той, що глобально в проекті (Inter), бо Daikon може не бути */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+
+/* Form content area */
+.form-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.input-section {
+  padding: 16px 8px; /* Трохи зменшив горизонтальний padding, щоб влізло в контейнер з падінгами */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Form label */
+.form-label {
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--theme-text);
+  margin: 0 0 4px 0;
+  width: 100%;
+}
+
+/* Form input */
+.form-input {
+  width: 100%;
+  height: 36px; /* Трохи збільшив для зручності */
+  padding: 0 12px;
+  background: var(--theme-surface);
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--theme-text);
+  outline: none;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box; /* Важливо для width: 100% */
+}
+
+.form-input:focus {
+  border-color: var(--theme-border);
+}
+
+.form-input::placeholder {
+  color: var(--theme-text-secondary);
+}
+
+.form-input:disabled {
+  background: var(--theme-bg-selected);
+  color: var(--theme-text-secondary);
+  cursor: not-allowed;
+}
+
+.char-counter {
+  text-align: right;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--theme-text-secondary);
+  margin-top: 4px;
+  padding-right: 2px; /* Невеликий відступ справа для естетики */
+}
+
+/* Button section */
+.button-section {
+  padding: 16px 8px;
+  background: var(--theme-bg-selected);
+  border-top: 1px solid #e8e8e8;
+}
+
+.button-group {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1;
+  min-height: 32px;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Secondary button (Back) */
+.btn-secondary {
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+  color: var(--theme-bg-accent);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--theme-surface--active);
+}
+
+.btn-secondary:active:not(:disabled) {
+  background: var(--theme-bg-selected);
+}
+
+/* Primary button (Create) */
+.btn-primary {
+  background: var(--theme-bg-accent);
+  color: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--theme-button--hover);
+  border-color: var(--theme-button--hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  background: var(--theme-button--hover);
+  border-color: var(--theme-button--hover);
+}
+
+.btn-icon {
+  width: 18px;
+  height: 18px;
+}
+
